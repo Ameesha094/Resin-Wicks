@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/shop.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <title>Shop by category</title>
+</head>
+<body>
+<!-- header -->
+<header class="navbar" id="shop">
+  <div class="nav-top">
+    <div class="logo">RESIN & WICKS</div>
+
+    <div class="nav-icons" aria-label="Quick actions">
+      <button class="icon-btn" aria-label="Account"><i class="fas fa-user"></i></button>
+
+      <!-- Cart Dropdown Container -->
+      <div class="cart-container">
+        <button class="icon-btn cart-btn" aria-label="Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count">0</span>
+        </button>
+
+        <!-- Cart Dropdown -->
+        <div class="cart-dropdown" id="cart-dropdown">
+          <div class="cart-header">
+            <h3>Order</h3>
+            <span class="close-cart" id="close-cart">&times;</span>
+          </div>
+          <div class="cart-items" id="cart-items">
+            <!-- JS will inject items here -->
+          </div>
+          <div class="cart-summary" id="cart-summary">
+            <p>Subtotal: <span id="subtotal">₹0</span></p>
+            <p>Shipping: <span id="shipping">₹50</span></p>
+            <h4>Total: <span id="total">₹0</span></h4>
+          </div>
+          <button class="checkout-btn"><a href="order.html">Proceed to Checkout</a></button>
+        </div>
+      </div>
+    </div>
+
+    <button class="menu-toggle" id="menu-toggle"
+            aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">☰</button>
+  </div>
+
+  <nav class="nav-row">
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="main.html#hero">Home</a></li>
+      <li><a href="main.html#best-selling">Best Selling</a></li>
+      <li><a href="main.html#personalized-gifts">Personalized Gifts</a></li>
+      <li><a href="main.html#living">Home & Living</a></li>
+      <li><a href="#">Shop By Category</a></li>
+      <li><a href="main.html#review">Reviews</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<!-- categories -->
+<section class="categories">
+  <div class="category-item"  data-category="resin" >
+    <img src="/album/photo frame.jpg" alt="Idols and Figurines">
+    <p>Resin Art</p>
+  </div>
+  <div class="category-item"  data-category="candles">
+    <img src="album/Lemon candle.png" alt="Wall Decor">
+    <p>Candles</p>
+  </div>
+  <div class="category-item" data-category="decor">
+    <img src="album/resin wall clock.jpg" alt="Lamps and Lighting">
+    <p>Home Decor</p>
+  </div>
+
+  <div class="tab-indicator"></div>
+</section>
+
+
+<!-- product -->
+<section class="carousel-container">
+
+    <div class="carousel resin active">
+      <div class="item">
+      <img src="/album/aartithaali.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/bookmark.webp" alt="Resin Item 1">
+      <h3>Resin Item 2</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/clock.jpg" alt="Resin Item 1">
+      <h3>Resin Item 3</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/earing.webp" alt="Resin Item 1">
+      <h3>Resin Item 4</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/photo frame.jpg" alt="Resin Item 1">
+      <h3>Resin Item 5</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/invitation.webp" alt="Resin Item 1">
+      <h3>Resin Item 6</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/keychain.webp" alt="Resin Item 1">
+      <h3>Resin Item 7</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/Pendant.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin candle holder.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin coaster.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin fluted bowl.avif" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin holder.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin phone case.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin weight.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/Resin-Tray.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+
+  <div class="carousel candles" >
+      <div class="item">
+      <img src="/album/bubble candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/cake shape candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/decorative candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/flower candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/glass candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/love candle.jpeg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/peony candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/pillar candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/sea candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/sea shell candle.avif" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/stupa candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/tulip candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/Diya candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/pinecone-candles.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/women candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/teddybear candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+   </div>
+
+  <div class="carousel decor">
+     <div class="item">
+      <img src="album/candle plate.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="album/resin mirror.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="album/3 TIER resin.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="album/flower bowl candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="album/Coconut candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin table.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/Lotus pot candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin keychain hanging.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/wooden candle.webp" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin nameplates.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin coaster set.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin wall decor.avif" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin wall decor.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/spices candle.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/resin wall clock.jpg" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="item">
+      <img src="/album/Lotus candle.png" alt="Resin Item 1">
+      <h3>Resin Item 1</h3>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+      </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-logo">
+      <h2>RESIN<br>&<br>WICKS</h2>
+      <p>Bring Warmth & Art Into Your Home.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links + Join Us -->
+    <div class="footer-links">
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="#">Search</a></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All collections</a></li>
+        <li><a href="#">All products</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+
+      <div class="footer-join">
+        <h3>Join Us</h3>
+        <p>"Subscribe for early access to new arrivals, exclusive deals, and insider updates."</p>
+        <form>
+          <input type="email" placeholder="example@email.com">
+          <button type="submit">&#8594;</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Policies -->
+    <div class="footer-policies">
+      <h3>Policies</h3>
+      <ul>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return/ Refund/Exchange Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-contact">
+      <h3>Reach Us At</h3>
+      <p><i class="fas fa-phone"></i> +917415475601</p>
+      <p><i class="fas fa-envelope"></i> resinandwicks@gmail.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> RESIN & WICKS, Dewas</p>
+      <p><i class="fas fa-clock"></i> 9am - 6pm</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>Designed & Developed By Amy</p>
+    <p>Copyright© 2025 RESIN & WICKS</p>
+  </div>
+
+  <button class="back-to-top">
+    <a href="#hero"> &#8593; </a>
+  </button>
+</footer>
+
+
+<!-- overlay -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// toggle
+    document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('primary-nav');
+
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+});
+
+
+// Product
+
+const categories = document.querySelectorAll('.category-item');
+const tabIndicator = document.querySelector('.tab-indicator');
+const carousels = document.querySelectorAll('.carousel');
+
+function setIndicatorPosition(element) {
+  const rect = element.getBoundingClientRect();
+  const parentRect = element.parentElement.getBoundingClientRect();
+  tabIndicator.style.width = rect.width + "px";
+  tabIndicator.style.left = (rect.left - parentRect.left) + "px";
+}
+
+// Set default (first category active)
+setIndicatorPosition(categories[0]);
+
+categories.forEach(cat => {
+  cat.addEventListener('click', () => {
+    // move slider
+    setIndicatorPosition(cat);
+
+    // show related carousel
+    let selected = cat.dataset.category;
+    carousels.forEach(c => {
+      c.classList.remove('active');
+      if (c.classList.contains(selected)) {
+        c.classList.add('active');
+      }
+    });
+  });
+});
+
+
+// cart
+
+document.addEventListener("DOMContentLoaded", () => {
+  // elements
+  const cartBtn = document.querySelector(".cart-btn");
+  const cartDropdown = document.getElementById("cart-dropdown");
+  const cartItemsContainer = document.getElementById("cart-items");
+  const cartCountEl = document.getElementById("cart-count");
+  const closeCartBtn = document.getElementById("close-cart");
+  const subtotalEl = document.getElementById("subtotal");
+  const shippingEl = document.getElementById("shipping");
+  const totalEl = document.getElementById("total");
+  const buyButtons = document.querySelectorAll(".buy-btn"); 
+  const overlay = document.getElementById("cart-overlay");
+  const navbar = document.querySelector(".navbar");
+
+  if (!cartBtn || !cartItemsContainer || !cartCountEl || !navbar) {
+    console.warn("Cart elements missing. Required: .cart-btn, #cart-items, #cart-count, .navbar");
+    // DON'T return early — continue where possible
+  }
+
+  const SHIPPING = 50;
+  let cart = []; // { name, price, img, quantity }
+
+  // ====== CHANGE: Save / Load functions + debug logging =====
+  function saveCart() {
+    try {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      // also update totals keys so order page can use them
+      const subtotal = cart.reduce((s,i) => s + (Number(i.price)||0) * (Number(i.quantity)||Number(i.qty)||1), 0);
+      const shipping = cart.length ? SHIPPING : 0;
+      const total = subtotal + shipping;
+      localStorage.setItem("cartSubtotal", String(subtotal));
+      localStorage.setItem("cartShipping", String(shipping));
+      localStorage.setItem("cartTotal", String(total));
+      // debug log (CHANGE)
+      console.log("[cart] saved — items:", cart.length, "subtotal:", subtotal, "total:", total, "timestamp:", new Date().toISOString());
+    } catch (e) {
+      console.error("Failed to save cart to localStorage", e);
+    }
+  }
+
+  function loadCart() {
+    try {
+      const stored = localStorage.getItem("cart");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) cart = parsed;
+        else cart = [];
+      } else {
+        cart = [];
+      }
+      // debug log (CHANGE)
+      console.log("[cart] loaded from localStorage — items:", cart.length);
+    } catch (e) {
+      console.warn("Invalid cart data in localStorage, resetting cart.", e);
+      cart = [];
+    }
+  }
+
+  // ============ Overlay + dropdown positioning ============
+  function positionOverlayUnderHeader() {
+    if (!navbar) return;
+    const headerRect = navbar.getBoundingClientRect();
+    const headerHeight = Math.ceil(headerRect.height);
+
+    if (overlay) {
+      overlay.style.top = `${headerHeight}px`;
+      overlay.style.height = `calc(100vh - ${headerHeight}px)`;
+    }
+    if (cartDropdown) {
+      cartDropdown.style.top = `${headerHeight}px`;
+      cartDropdown.style.maxHeight = `calc(100vh - ${headerHeight}px)`;
+    }
+  }
+
+  positionOverlayUnderHeader();
+  window.addEventListener("resize", positionOverlayUnderHeader);
+
+  // ============ Helpers ============
+  function openCart() {
+    positionOverlayUnderHeader();
+    if (cartDropdown) cartDropdown.classList.add("active");
+    if (overlay) overlay.classList.add("active");
+  }
+
+  function closeCart() {
+    if (cartDropdown) cartDropdown.classList.remove("active");
+    if (overlay) overlay.classList.remove("active");
+  }
+
+  function updateBadge() {
+    const totalQty = cart.reduce((s,i) => s + (Number(i.quantity)||Number(i.qty)||0), 0);
+    if (cartCountEl) {
+      cartCountEl.textContent = String(totalQty);
+      cartCountEl.style.display = "inline-block";
+    }
+  }
+
+  // Delegated handler (CHANGE)
+  function cartDelegationHandler(e) {
+    const inc = e.target.closest('.increase');
+    if (inc) {
+      const i = Number(inc.dataset.index);
+      if (!Number.isNaN(i) && cart[i]) {
+        cart[i].quantity = (Number(cart[i].quantity) || Number(cart[i].qty) || 0) + 1;
+        saveCart(); renderCart();
+      }
+      return;
+    }
+    const dec = e.target.closest('.decrease');
+    if (dec) {
+      const i = Number(dec.dataset.index);
+      if (!Number.isNaN(i) && cart[i]) {
+        if ((Number(cart[i].quantity) || Number(cart[i].qty) || 0) > 1) {
+          cart[i].quantity = (Number(cart[i].quantity) || Number(cart[i].qty) || 1) - 1;
+        } else {
+          cart.splice(i,1);
+        }
+        saveCart(); renderCart();
+      }
+      return;
+    }
+    const del = e.target.closest('.delete-item');
+    if (del) {
+      const i = Number(del.dataset.index);
+      if (!Number.isNaN(i) && cart[i]) {
+        cart.splice(i,1);
+        saveCart(); renderCart();
+      }
+      return;
+    }
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, s => (
+      {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]
+    ));
+  }
+
+  // ============ Render Cart ============
+  function renderCart() {
+    // ensure we reflect latest memory cart
+    if (!cartItemsContainer) return;
+    cartItemsContainer.innerHTML = "";
+
+    let subtotal = 0;
+    cart.forEach((it, idx) => {
+      const qty = Number(it.quantity || it.qty || 1);
+      const price = Number(it.price) || 0;
+      subtotal += price * qty;
+
+      const itemEl = document.createElement("div");
+      itemEl.className = "cart-item";
+      itemEl.innerHTML = `
+        <img src="${escapeHtml(it.img || '')}" alt="">
+        <div class="cart-item-details">
+          <strong>${escapeHtml(it.name || "")}</strong>
+          <div style="color:#666; font-size:13px">₹${price}</div>
+        </div>
+        <div class="cart-item-actions">
+          <button class="decrease" data-index="${idx}">-</button>
+          <span class="qty">${qty}</span>
+          <button class="increase" data-index="${idx}">+</button>
+          <button class="delete-item" data-index="${idx}" aria-label="Remove">✕</button>
+        </div>
+      `;
+      cartItemsContainer.appendChild(itemEl);
+    });
+
+    const shipping = cart.length ? SHIPPING : 0;
+    const total = subtotal + shipping;
+
+    if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
+    if (shippingEl) shippingEl.textContent = `₹${shipping}`;
+    if (totalEl) totalEl.textContent = `₹${total}`;
+
+    // CHANGE: persist cart + totals (always)
+    saveCart();
+
+    // delegate events (safe to attach once)
+    cartItemsContainer.removeEventListener('click', cartDelegationHandler);
+    cartItemsContainer.addEventListener('click', cartDelegationHandler);
+
+    updateBadge();
+  }
+
+  // ============ Events: add product ============
+  // load saved cart first
+  loadCart();
+  renderCart();
+
+  buyButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".item");
+      if (!card) return;
+      const name = card.querySelector("h3")?.innerText || "Item";
+      const priceText = (card.querySelector(".price")?.innerText || "0").replace(/[^\d.]/g,"");
+      const price = parseFloat(priceText) || 0;
+      const img = card.querySelector("img")?.src || "";
+
+      const existing = cart.find(it => it.name === name && Number(it.price) === Number(price));
+      if (existing) existing.quantity = (Number(existing.quantity) || Number(existing.qty) || 0) + 1;
+      else cart.push({ name, price, img, quantity: 1 });
+
+      // CHANGE: always save after mutation then render
+      saveCart();
+      renderCart();
+    });
+  });
+
+  // Toggle cart on button click
+  cartBtn && cartBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (cartDropdown && cartDropdown.classList.contains("active")) closeCart();
+    else {
+      // reload latest before showing (CHANGE)
+      loadCart();
+      renderCart();
+      openCart();
+    }
+  });
+
+  closeCartBtn && closeCartBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); closeCart();
+  });
+
+  if (overlay) overlay.addEventListener("click", closeCart);
+  if (cartDropdown) cartDropdown.addEventListener("click", e => e.stopPropagation());
+
+  // close outside click (safe)
+  document.addEventListener('click', (e) => {
+    if (cartDropdown && cartDropdown.classList.contains('active')) {
+      if (!e.target.closest('.cart-container')) closeCart();
+    }
+  });
+
+}); // DOMContentLoaded end
+
+
+
+
+</script>
+
+</body>
+</html>

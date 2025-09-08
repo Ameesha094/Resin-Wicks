@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/order.css">
+</head>
+
+
+
+<body>
+
+  <!-- Steps Header -->
+  <div class="checkout-steps">
+    <div class="step active" id="step1">
+      <span>1</span> Address
+    </div>
+    <div class="step" id="step2">
+      <span>2</span> Order Summary
+    </div>
+    <div class="step" id="step3">
+      <span>3</span> Payment
+    </div>
+  </div>
+
+  <!-- Address Form -->
+  <div class="checkout-container">
+    <h2>Billing Info</h2>
+    <form id="addressForm">
+      <div class="form-group">
+        <label>Country *</label>
+        <select required>
+          <option>United Kingdom</option>
+          <option>India</option>
+          <option>USA</option>
+          <option>Canada</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Company Name</label>
+        <input type="text">
+      </div>
+
+      <div class="form-groups">
+        <label>Address *</label>
+        <input type="text" placeholder="Street address" required>
+        <input type="text" placeholder="Apartment, suite, unit etc. (optional)">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Town / City *</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Postcode *</label>
+          <input type="text" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>State / County</label>
+          <input type="text">
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" required>
+        </div>
+        <div class="form-group">
+          <label>Phone *</label>
+          <input type="tel" required>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label><input type="checkbox"> Create an account?</label>
+        <label><input type="checkbox"> Ship to a different address?</label>
+      </div>
+
+      <div class="form-group">
+        <label>Order Notes</label>
+        <textarea rows="3" placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-next" onclick="goToStep(2)">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- order summary -->
+  <div class="container">
+    <h2>Your Order Details</h2>
+    <p>Hello, <strong id="customerName">Customer</strong></p>
+    <p>Thank you. Your order has been confirmed.</p>
+
+    <div class="header-info">
+      <div class="header-box"><strong>Order Date:</strong> <span id="orderDate"></span></div>
+      <div class="header-box"><strong>Order ID:</strong> #<span id="orderId"></span></div>
+    </div>
+
+    <div class="main-content">
+      <!-- Left: Cart Items -->
+      <div class="items" id="cartItems"></div>
+
+      <!-- Right: Summary -->
+      <div class="summary">
+        <p><span>Subtotal</span> <span id="subtotal">$0.00</span></p>
+        <p><span>Shipping Charge</span> <span>$0.00</span></p>
+        <hr>
+        <p><strong>Total</strong> <strong id="total">$0.00</strong></p>
+
+        <div class="address-box">
+          <h4>Shipping Address</h4>
+          <p id="shippingAddress"></p>
+          <h4>Billing Address</h4>
+          <p>Same</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+    <button type="button"class="btn-back" onclick="goToStep(1)">Back</button>
+    <button type="button" class="btn-next" onclick="goToStep(3)">Next</button>
+    </div>
+
+  </div>
+
+  <!-- Payment -->
+<div class="payment-section">
+  <!-- Left Column -->
+  <div class="payment-left">
+    <h3>ORDER ID: <span id="paymentOrderId">#123456</span></h3>
+    <h2>Total Amount: <span id="paymentAmount">₹0.00</span></h2>
+
+    <!-- QR Scanner -->
+    <div class="qr-wrapper" onclick="revealQR()">
+      <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PaymentQR" alt="QR Code">
+      <div class="qr-overlay" id="qrOverlay">Click to Reveal</div>
+    </div>
+    <p id="scanStatus">Scanner is blurred. Click above to view.</p>
+  </div>
+
+  <!-- Right Column -->
+  <div class="payment-right">
+    <h3>Select Payment Method</h3>
+
+    <!-- UPI Option -->
+    <div class="payment-option">
+      <input type="radio" name="paymentMethod" id="upi" checked>
+      <label for="upi">UPI ID</label>
+      <select id="upiOptions">
+        <option value="gpay">Google Pay</option>
+        <option value="phonepe">PhonePe</option>
+        <option value="paytm">PayTM</option>
+      </select>
+    </div>
+
+    <!-- QR Option -->
+    <div class="payment-option">
+      <input type="radio" name="paymentMethod" id="qr">
+      <label for="qr">QR Code</label>
+    </div>
+
+    <!-- Pay Button -->
+    <button class="pay-btn" onclick="confirmPayment()">PAY <span id="payAmount">₹0.00</span></button>
+  </div>
+</div>
+
+ <!-- Success Popup -->
+<div id="successPopup" class="popup">
+  <div class="popup-content">
+    <div class="checkmark">✔</div>
+    <h3>Order Placed Successfully!</h3>
+    <p>You will be redirected shortly...</p>
+  </div>
+</div>
+
+
+
+  <script>
+
+/* -------------------
+   STEP NAVIGATION
+   (updated: validation + save on moving to step 2)
+-------------------- */
+function extractAddressFromForm(form) {
+  const groups = Array.from(form.querySelectorAll('.form-group, .form-groups'));
+  const address = {};
+  groups.forEach(group => {
+    const labelEl = group.querySelector('label');
+    const labelText = labelEl ? labelEl.innerText.toLowerCase() : '';
+    const inputs = Array.from(group.querySelectorAll('input, select, textarea'));
+    if (inputs.length === 0) return;
+
+    if (inputs.length === 1) {
+      const v = inputs[0].value.trim();
+      if (labelText.includes('first')) address.firstName = v;
+      else if (labelText.includes('last')) address.lastName = v;
+      else if (labelText.includes('company')) address.company = v;
+      else if (labelText.includes('address') || labelText.includes('street')) address.street = v;
+      else if (labelText.includes('town') || labelText.includes('city')) address.city = v;
+      else if (labelText.includes('post') || labelText.includes('zip')) address.postcode = v;
+      else if (labelText.includes('state') || labelText.includes('county')) address.state = v;
+      else if (labelText.includes('email')) address.email = v;
+      else if (labelText.includes('phone')) address.phone = v;
+      else if (labelText.includes('country')) address.country = v;
+      else address[labelText.replace(/\s+/g,'_')] = v;
+    } else if (inputs.length === 2) {
+      // common case: address line 1 + line 2
+      const v0 = inputs[0].value.trim();
+      const v1 = inputs[1].value.trim();
+      if (labelText.includes('address')) {
+        address.street = v0;
+        if (v1) address.apartment = v1;
+      } else {
+        // fallback store both generically
+        if (v0) address['field_0'] = v0;
+        if (v1) address['field_1'] = v1;
+      }
+    } else {
+      // more than 2 inputs: just capture first one as fallback
+      const v = inputs[0].value.trim();
+      if (v) address['field'] = v;
+    }
+  });
+  return address;
+}
+
+/**
+ * Validate address form by checking all elements with [required].
+ * Returns true if all required fields are filled.
+ * Also adds a red inline border to empty required fields.
+ */
+function validateAddressForm() {
+  const form = document.getElementById('addressForm');
+  if (!form) return true; // nothing to validate
+  const requiredEls = Array.from(form.querySelectorAll('[required]'));
+  let allFilled = true;
+  requiredEls.forEach(el => {
+    if (!String(el.value || '').trim()) {
+      allFilled = false;
+      el.style.border = '1px solid #d9534f'; // visual red border
+    } else {
+      el.style.border = ''; // reset
+    }
+  });
+  return allFilled;
+}
+
+/* -------------------
+   MAIN NAV / STEP FUNCTIONS
+-------------------- */
+
+/**
+ * Navigate to step (1, 2, 3)
+ * - CHANGE: when moving to step 2, validate and save address into localStorage
+ * - CHANGE: when moving to step 2 we call loadOrderSummary() (ensures summary always shows latest)
+ */
+function goToStep(step) {
+  // Remove active class from header steps
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const stepEl = document.getElementById('step' + step);
+  if (stepEl) stepEl.classList.add('active');
+
+  // Hide all sections first
+  const checkoutContainer = document.querySelector('.checkout-container');
+  const summaryContainer = document.querySelector('.container');
+  const paymentSection = document.querySelector('.payment-section');
+
+  if (checkoutContainer) checkoutContainer.style.display = 'none';
+  if (summaryContainer) summaryContainer.style.display = 'none';
+  if (paymentSection) paymentSection.style.display = 'none';
+
+  // Show requested step
+  if (step === 1) {
+    if (checkoutContainer) checkoutContainer.style.display = 'block';
+    // update Next button state
+    updateAddressNextState();
+  }
+
+  if (step === 2) {
+    // CHANGE START: validate & save address before showing step 2
+    // If there is an address form, enforce required fields
+    const form = document.getElementById('addressForm');
+    if (form) {
+      const ok = validateAddressForm(); // checks [required] fields
+      if (!ok) {
+        // focus first empty required field
+        const firstEmpty = form.querySelector('[required]:not([value])') || form.querySelector('[required]:not([value=""] )');
+        // better fallback:
+        const empties = Array.from(form.querySelectorAll('[required]')).filter(i => !String(i.value || '').trim());
+        if (empties.length) empties[0].focus();
+        alert('Please fill all required address fields before proceeding.');
+        return; // stop navigation
+      }
+      // If valid, extract & store address object (CHANGE)
+      const addressObj = extractAddressFromForm(form); // CHANGE: robust extractor
+      localStorage.setItem('address', JSON.stringify(addressObj)); // CHANGE: saved under "address"
+    }
+    // CHANGE END
+
+    // show summary and load its data
+    if (summaryContainer) summaryContainer.style.display = 'block';
+    loadOrderSummary(); // ensure summary always uses the latest address/cart
+  }
+
+  if (step === 3) {
+    if (paymentSection) paymentSection.style.display = 'flex';
+    // ensure payment details pulled from storage
+    loadPaymentFromStorage();
+  }
+}
+
+/* -------------------
+   LOAD ORDER SUMMARY
+-------------------- */
+/* (left mostly unchanged) */
+function loadOrderSummary() {
+  // read address from localStorage (key: "address")
+  const raw = localStorage.getItem('address');
+  let address = null;
+  if (raw) {
+    try { address = JSON.parse(raw); } catch(e) { address = null; }
+  }
+
+  if (address) {
+    const name = (address.firstName || '') + ' ' + (address.lastName || '');
+    const nameEl = document.getElementById('customerName');
+    if (nameEl) nameEl.innerText = name.trim() || 'Customer';
+    const sa = document.getElementById('shippingAddress');
+    if (sa) {
+      sa.innerHTML = `
+        ${escapeHtml(address.firstName || '')} ${escapeHtml(address.lastName || '')}<br>
+        ${escapeHtml(address.street || '')} ${address.apartment ? ('<br>' + escapeHtml(address.apartment)) : ''}<br>
+        ${escapeHtml(address.city || '')}, ${escapeHtml(address.state || '')} ${escapeHtml(address.postcode || '')}<br>
+        ${escapeHtml(address.email || '')}<br>
+        ${escapeHtml(address.phone || '')}
+      `;
+    }
+  } else {
+    // no address saved
+    const nameEl = document.getElementById('customerName');
+    if (nameEl) nameEl.innerText = 'Customer';
+    const sa = document.getElementById('shippingAddress');
+    if (sa) sa.innerHTML = '<em>No address saved</em>';
+  }
+
+  // Generate Order ID and Date (keeps same during session)
+  let orderId = localStorage.getItem('orderId');
+  if (!orderId) {
+    orderId = 'ORD' + Date.now();
+    localStorage.setItem('orderId', orderId);
+  }
+  const orderIdEl = document.getElementById('orderId');
+  if (orderIdEl) orderIdEl.innerText = orderId;
+
+  const orderDateEl = document.getElementById('orderDate');
+  if (orderDateEl) orderDateEl.innerText = new Date().toLocaleString();
+
+  // Load cart from localStorage (saved by your cart page in key 'cart')
+  const rawCart = localStorage.getItem('cart');
+  let cartArr = [];
+  try {
+    cartArr = rawCart ? JSON.parse(rawCart) : [];
+    if (!Array.isArray(cartArr)) cartArr = [];
+  } catch(e) {
+    console.warn('Invalid cart in localStorage', e);
+    cartArr = [];
+
+  }
+
+  // build cart html and compute total
+  
+  const cartWrap = document.getElementById('cartItems');
+  if (cartWrap) cartWrap.innerHTML = '';
+  if (cartArr.length === 0) {
+    if (cartWrap) cartWrap.innerHTML = '<div style="padding:12px;color:#666">Your cart is empty. Add items first.</div>';
+  } else {
+    cartArr.forEach(item => {
+      const qty = item.quantity || item.qty || 1;
+      const price = Number(item.price) || 0;
+      const div = document.createElement('div');
+      div.innerHTML = `<div style="display:flex;gap:12px;align-items:center;padding:8px;border:1px solid #eee;margin-bottom:8px">
+        <img src="${escapeHtml(item.img || '')}" style="width:64px;height:64px;object-fit:cover;border-radius:6px">
+        <div style="flex:1">
+          <div><strong>${escapeHtml(item.name || 'Item')}</strong></div>
+          <div style="color:#666;font-size:0.95rem">${qty} × ₹${price}</div>
+        </div>
+        <div style="font-weight:700">₹${(price*qty)}</div>
+      </div>`;
+      cartWrap.appendChild(div);
+    });
+  }
+
+  let subtotal = Number(localStorage.getItem("cartSubtotal")) || 0;
+  let shipping = Number(localStorage.getItem("cartShipping")) || 0;
+  let total = Number(localStorage.getItem("cartTotal")) || 0;
+
+  // fallback: recalc from items if not found
+  if (!subtotal || !total) {
+    subtotal = cartArr.reduce((s, it) => s + (Number(it.price) || 0) * (it.quantity || it.qty || 1), 0);
+    shipping = cartArr.length ? 50 : 0;
+    total = subtotal + shipping;
+  }
+
+  // write to DOM
+   const subEl = document.getElementById('subtotal');
+  if (subEl) subEl.innerText = '₹' + subtotal;
+
+  const shipEl = document.querySelector('p span:nth-child(2):not(#subtotal):not(#total)');
+  if (shipEl) shipEl.innerText = '₹' + shipping;
+
+  const totalEl = document.getElementById('total');
+  if (totalEl) totalEl.innerText = '₹' + total;
+
+  // Save for payment step
+  localStorage.setItem('checkout_total', String(total));
+  localStorage.setItem('orderId', orderId);
+
+  // update payment details too
+  fillPaymentDetails(orderId, total);
+}
+
+
+/* -------------------
+   PAYMENT HANDLERS
+-------------------- */
+function fillPaymentDetails(orderId, total) {
+  const elId = document.getElementById('paymentOrderId');
+  const elAmt = document.getElementById('paymentAmount');
+  const elPay = document.getElementById('payAmount');
+  if (elId) elId.innerText = '#' + orderId;
+  if (elAmt) elAmt.innerText = '₹' + (Number(total) || 0);
+  if (elPay) elPay.innerText = '₹' + (Number(total) || 0);
+}
+
+function revealQR() {
+  const wrapper = document.querySelector('.qr-wrapper');
+  if (wrapper) wrapper.classList.add('revealed');
+  const status = document.getElementById('scanStatus');
+  if (status) status.innerText = 'QR Code revealed. Scan with your UPI app.';
+}
+
+function confirmPayment() {
+  const methodEl = document.querySelector('input[name="paymentMethod"]:checked');
+  const method = methodEl ? methodEl.id : (document.querySelector('input[name="method"]:checked') ? document.querySelector('input[name="method"]:checked').value : 'upi');
+  const methodText = (method === 'upi' || method === 'UPI' || method === 'gpay') 
+    ? ("UPI (" + (document.getElementById('upiOptions') ? document.getElementById('upiOptions').value : '') + ")")
+    : 'QR Code';
+  alert('Payment confirmed using ' + methodText);
+}
+
+/* -------------------
+   UTILITIES + INIT
+-------------------- */
+
+/**
+ * Escape HTML to avoid injection when injecting values
+ */
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* -------------------
+   CHANGE: enable/disable Next button dynamically
+   - will make Next button disabled until all [required] fields are filled
+-------------------- */
+function updateAddressNextState() {
+  const form = document.getElementById('addressForm');
+  if (!form) return;
+  const required = Array.from(form.querySelectorAll('[required]'));
+  const allFilled = required.length === 0 ? true : required.every(i => String(i.value || '').trim());
+  // Find the "Next" button inside checkout container
+  let nextBtn = document.querySelector('.checkout-container .btn-next');
+  if (!nextBtn) {
+    // fallback: first button inside checkout container
+    const btn = document.querySelector('.checkout-container button');
+    nextBtn = btn;
+  }
+  if (nextBtn) {
+    nextBtn.disabled = !allFilled;                 // disable physically
+    nextBtn.style.opacity = allFilled ? '' : '0.5';
+    nextBtn.style.pointerEvents = allFilled ? '' : 'none';
+  }
+}
+
+/* Wire required inputs to update Next state as user types */
+(function initAddressNextWatcher() {
+  // run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAddressNextWatcher);
+    return;
+  }
+  const form = document.getElementById('addressForm');
+  if (!form) return;
+  // wire events on all inputs/select/textarea in the form
+  const controls = Array.from(form.querySelectorAll('input, select, textarea'));
+  controls.forEach(ctrl => {
+    ctrl.addEventListener('input', updateAddressNextState);
+    ctrl.addEventListener('change', updateAddressNextState);
+  });
+  // set initial state
+  updateAddressNextState();
+})();
+
+/* Provide global initialization (show step 1 on load) */
+(function init() {
+  // Make sure step 1 visible on page load
+  try { goToStep(1); } catch(e) { console.warn('goToStep init error', e); }
+})();
+
+
+
+
+
+function confirmPayment() {
+  // Show popup
+  const popup = document.getElementById("successPopup");
+  popup.style.display = "flex";
+
+  // After 3 seconds, redirect to main page
+  setTimeout(() => {
+    popup.style.display = "none";
+    window.location.href = "main.html"; // change this to your main page file
+  }, 3000);
+}
+
+
+</script>
+
+
+
+</body>
+</html>
